@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prestige Tour - Туристическое агентство</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --primary-green: #2d8a4e;
+    --primary-green-dark: #1e6b3a;
+    --primary-green-light: #4caf6a;
+    --accent-gold: #c9a961;
+    --bg-light: #f8faf9;
+    --bg-white: #ffffff;
+    --bg-dark: #0a1f12;
+    --text-dark: #1a1a1a;
+    --text-muted: #6b7280;
+    --text-light: #f5f5f5;
+  }
+
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-light);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* PRELOADER */
+  .preloader {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: var(--bg-white);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    transition: opacity 1s ease, visibility 1s ease;
+  }
+
+  .preloader.hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .preloader-logo {
+    width: 140px;
+    height: 140px;
+    position: relative;
+    animation: logoFloat 3s ease-in-out infinite;
+    margin-bottom: 2rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-light) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 60px rgba(45, 138, 78, 0.3);
+  }
+
+  .preloader-logo-inner {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+    font-style: italic;
+  }
+
+  @keyframes logoFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+  }
+
+  .preloader-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    color: var(--primary-green);
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.5s forwards;
+    text-align: center;
+  }
+
+  .preloader-sub {
+    font-size: 0.95rem;
+    letter-spacing: 0.3em;
+    color: var(--accent-gold);
+    margin-top: 1rem;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeInUp 1s ease 1s forwards;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .preloader-line {
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-green), var(--accent-gold));
+    margin-top: 2rem;
+    animation: lineGrow 2.5s ease 0.5s forwards;
+  }
+
+  @keyframes lineGrow {
+    to { width: 180px; }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HEADER */
+  header {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    padding: 1.2rem 2rem;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    background: transparent;
+  }
+
+  header.scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .lang-switcher-header {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .lang-btn-header {
+    background: transparent;
+    border: 1px solid rgba(45, 138, 78, 0.3);
+    color: var(--text-muted);
+    padding: 0.4rem 0.8rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+  }
+
+  .lang-btn-header.active, .lang-btn-header:hover {
+    border-color: var(--primary-green);
+    color: var(--primary-green);
+    background: rgba(45, 138, 78, 0.05);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--text-dark);
+    font-style: italic;
+  }
+
+  .logo span { color: var(--primary-green); }
+
+  /* BURGER MENU */
+  .burger-menu {
+    width: 35px;
+    height: 25px;
+    position: relative;
+    cursor: pointer;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+
+  .burger-menu .line {
+    display: block;
+    width: 100%;
+    height: 2.5px;
+    background: var(--text-dark);
+    transition: all 0.4s ease;
+    border-radius: 2px;
+  }
+
+  header.scrolled .burger-menu .line {
+    background: var(--text-dark);
+  }
+
+  .burger-menu:hover .line {
+    background: var(--primary-green);
+  }
+
+  /* FULLSCREEN MENU */
+  .fullscreen-menu {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: var(--bg-white);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s ease;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+  }
+
+  .fullscreen-menu.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0 2rem;
+  }
+
+  .menu-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-green);
+    font-style: italic;
+  }
+
+  .menu-close {
+    width: 45px;
+    height: 45px;
+    background: var(--primary-green);
+    border: none;
+    cursor: pointer;
+    position: relative;
+    padding: 0;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+  }
+
+  .menu-close:hover {
+    background: var(--primary-green-dark);
+    transform: rotate(90deg);
+  }
+
+  .menu-close::before,
+  .menu-close::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 2px;
+    background: white;
+  }
+
+  .menu-close::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .menu-close::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+
+  .menu-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 2rem;
+  }
+
+  .menu-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .menu-nav li {
+    margin: 1.5rem 0;
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.5s ease;
+  }
+
+  .fullscreen-menu.active .menu-nav li {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .fullscreen-menu.active .menu-nav li:nth-child(1) { transition-delay: 0.1s; }
+  .fullscreen-menu.active .menu-nav li:nth-child(2) { transition-delay: 0.15s; }
+  .fullscreen-menu.active .menu-nav li:nth-child(3) { transition-delay: 0.2s; }
+  .fullscreen-menu.active .menu-nav li:nth-child(4) { transition-delay: 0.25s; }
+  .fullscreen-menu.active .menu-nav li:nth-child(5) { transition-delay: 0.3s; }
+  .fullscreen-menu.active .menu-nav li:nth-child(6) { transition-delay: 0.35s; }
+
+  .menu-nav a {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 400;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+    position: relative;
+  }
+
+  .menu-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-green);
+    transition: width 0.3s ease;
+  }
+
+  .menu-nav a:hover {
+    color: var(--primary-green);
+    transform: translateX(15px);
+  }
+
+  .menu-nav a:hover::after {
+    width: 100%;
+  }
+
+  .menu-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 2rem 0;
+  }
+
+  .lang-switcher-menu {
+    display: flex;
+    gap: 0.8rem;
+  }
+
+  .lang-btn-menu {
+    background: transparent;
+    border: 1px solid rgba(45, 138, 78, 0.3);
+    color: var(--text-muted);
+    padding: 0.7rem 1.5rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    border-radius: 4px;
+  }
+
+  .lang-btn-menu.active {
+    border-color: var(--primary-green);
+    color: var(--primary-green);
+    background: rgba(45, 138, 78, 0.05);
+  }
+
+  .lang-btn-menu:hover {
+    border-color: var(--primary-green);
+    color: var(--primary-green);
+  }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: url('https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=1920&q=80') center/cover;
+    transform: scale(1.1);
+    animation: heroZoom 20s ease infinite alternate;
+  }
+
+  @keyframes heroZoom {
+    from { transform: scale(1.1); }
+    to { transform: scale(1.2); }
+  }
+
+  .hero-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, rgba(10,31,18,0.7) 0%, rgba(45,138,78,0.3) 50%, rgba(10,31,18,0.8) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 4rem;
+    max-width: 800px;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.4em;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    font-weight: 500;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 50px;
+    height: 2px;
+    background: var(--accent-gold);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title .accent {
+    color: var(--primary-green-light);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.05em;
+    max-width: 550px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 2.5rem;
+    background: var(--primary-green);
+    color: white;
+    text-decoration: none;
+    letter-spacing: 0.2em;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    border-radius: 4px;
+  }
+
+  .hero-cta:hover {
+    background: var(--primary-green-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(45, 138, 78, 0.4);
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 4rem;
+    right: 4rem;
+    display: flex;
+    gap: 3rem;
+    z-index: 2;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+  }
+
+  .hero-stat-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.6);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    z-index: 2;
+  }
+
+  .scroll-indicator::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: var(--accent-gold);
+    margin: 1rem auto 0;
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.5); opacity: 0.5; }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    color: var(--primary-green);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  .section-tag::before, .section-tag::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--primary-green);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.2;
+  }
+
+  .section-title .accent {
+    color: var(--primary-green);
+    font-style: italic;
+  }
+
+  /* SERVICES */
+  .services-section {
+    background: var(--bg-white);
+    padding: 6rem 2rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    background: var(--bg-light);
+    padding: 2.5rem;
+    border-radius: 12px;
+    transition: all 0.4s ease;
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-green), var(--primary-green-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(45, 138, 78, 0.15);
+    border-color: rgba(45, 138, 78, 0.1);
+  }
+
+  .service-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .service-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary-green), var(--primary-green-light));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: white;
+  }
+
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+  }
+
+  .service-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  /* DESTINATIONS */
+  .destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+
+  .destination-card {
+    position: relative;
+    height: 420px;
+    overflow: hidden;
+    border-radius: 16px;
+    cursor: pointer;
+  }
+
+  .destination-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+
+  .destination-card:hover img {
+    transform: scale(1.15);
+  }
+
+  .destination-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(180deg, transparent 0%, rgba(10,31,18,0.9) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    transition: all 0.3s ease;
+  }
+
+  .destination-card:hover .destination-overlay {
+    background: linear-gradient(180deg, rgba(10,31,18,0.2) 0%, rgba(10,31,18,0.95) 100%);
+  }
+
+  .destination-flag {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .destination-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+
+  .destination-desc {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .destination-price {
+    color: var(--accent-gold);
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  .destination-btn {
+    display: inline-block;
+    padding: 0.8rem 1.8rem;
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+  }
+
+  .destination-btn:hover {
+    background: var(--primary-green-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(45, 138, 78, 0.3);
+  }
+
+  /* BOOKING SECTION */
+  .booking-section {
+    background: linear-gradient(135deg, var(--bg-dark) 0%, var(--primary-green-dark) 100%);
+    padding: 6rem 2rem;
+  }
+
+  .booking-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .booking-form {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(45, 138, 78, 0.3);
+    padding: 3rem;
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: var(--primary-green);
+    background: rgba(255,255,255,0.08);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .form-group select option {
+    background: var(--bg-dark);
+    color: white;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 1.2rem;
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    border-radius: 8px;
+  }
+
+  .submit-btn:hover {
+    background: var(--primary-green-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(45, 138, 78, 0.4);
+  }
+
+  .success-message {
+    display: none;
+    text-align: center;
+    padding: 3rem;
+    color: white;
+  }
+
+  .success-message.show {
+    display: block;
+    animation: fadeInUp 0.5s ease;
+  }
+
+  .success-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--primary-green);
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: white;
+  }
+
+  .success-message h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .success-message p {
+    color: rgba(255,255,255,0.8);
+    font-size: 1.1rem;
+  }
+
+  /* ABOUT */
+  .about-section {
+    background: var(--bg-white);
+    padding: 6rem 2rem;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .about-image {
+    height: 500px;
+    overflow: hidden;
+    border-radius: 16px;
+    position: relative;
+  }
+
+  .about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-image::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: -20px;
+    bottom: -20px;
+    border: 2px solid var(--primary-green);
+    border-radius: 16px;
+    z-index: -1;
+  }
+
+  .about-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .about-content h2 .accent {
+    color: var(--primary-green);
+    font-style: italic;
+  }
+
+  .about-content p {
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    line-height: 1.8;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(45, 138, 78, 0.2);
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--primary-green);
+    font-weight: 700;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* REVIEWS */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+
+  .review-card {
+    background: var(--bg-white);
+    padding: 2.5rem;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(45, 138, 78, 0.1);
+  }
+
+  .review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 60px rgba(45, 138, 78, 0.1);
+  }
+
+  .review-stars {
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+  }
+
+  .review-text {
+    color: var(--text-dark);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+  }
+
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .review-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-green), var(--primary-green-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: white;
+    font-weight: 600;
+  }
+
+  .review-name {
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  .review-tour {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* CONTACTS */
+  .contacts-section {
+    background: var(--bg-white);
+    padding: 6rem 2rem;
+  }
+
+  .contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .contact-card {
+    padding: 2.5rem;
+    background: var(--bg-light);
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+  }
+
+  .contact-card:hover {
+    border-color: var(--primary-green);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(45, 138, 78, 0.1);
+  }
+
+  .contact-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary-green), var(--primary-green-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin: 0 auto 1.5rem;
+    color: white;
+  }
+
+  .contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-info {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* FLOATING BUTTONS */
+  .floating-btns {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 997;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .float-btn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+
+  .float-btn:hover {
+    transform: scale(1.15) translateY(-3px);
+  }
+
+  .whatsapp-btn {
+    background: #25d366;
+  }
+
+  .telegram-btn {
+    background: #0088cc;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg-dark);
+    padding: 4rem 2rem 2rem;
+  }
+
+  .footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 3rem;
+  }
+
+  .footer-whatsapp-card {
+    border: 1px solid rgba(45, 138, 78, 0.3);
+    border-radius: 12px;
+    padding: 2.5rem 3rem;
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    background: rgba(45, 138, 78, 0.05);
+  }
+
+  .footer-whatsapp-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .footer-whatsapp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-whatsapp-phone {
+    color: rgba(255,255,255,0.7);
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-brand-section {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .footer-logo {
+    width: 60px;
+    height: 60px;
+    background: var(--accent-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--bg-dark);
+    border-radius: 8px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .footer-dev {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .footer-dev span {
+    color: var(--accent-gold);
+    font-weight: 600;
+  }
+
+  .footer-nav {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .footer-nav a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+    padding: 0.5rem;
+  }
+
+  .footer-nav a:hover {
+    color: var(--primary-green-light);
+  }
+
+  .footer-copy {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-image {
+      height: 350px;
+    }
+
+    .about-image::after {
+      display: none;
+    }
+
+    .about-stats {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .hero-content {
+      padding: 0 2rem;
+    }
+
+    .hero-stats {
+      position: relative;
+      bottom: auto;
+      right: auto;
+      margin-top: 2rem;
+      justify-content: center;
+    }
+
+    .floating-btns {
+      bottom: 1rem;
+      right: 1rem;
+    }
+
+    .float-btn {
+      width: 50px;
+      height: 50px;
+    }
+
+    .menu-nav a {
+      font-size: 2rem;
+    }
+
+    .lang-btn-menu {
+      padding: 0.6rem 1rem;
+      font-size: 0.8rem;
+    }
+
+    .lang-switcher-header {
+      gap: 0.3rem;
+    }
+
+    .lang-btn-header {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.65rem;
+    }
+
+    .footer-nav {
+      gap: 1rem;
+    }
+
+    .footer-nav a {
+      font-size: 0.9rem;
+    }
+
+    .footer-whatsapp-card {
+      padding: 2rem 1.5rem;
+    }
+
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .destinations-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .booking-form {
+      padding: 2rem 1.5rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    header {
+      padding: 1rem;
+    }
+
+    section {
+      padding: 4rem 1rem;
+    }
+
+    .destination-card {
+      height: 350px;
+    }
+
+    .menu-nav a {
+      font-size: 1.8rem;
+    }
+
+    .menu-content {
+      padding: 0 1rem;
+    }
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="preloader-logo">
+    <div class="preloader-logo-inner">P</div>
+  </div>
+  <div class="preloader-text">PRESTIGE TOUR</div>
+  <div class="preloader-sub">Ҷаҳони Афсонавӣ</div>
+  <div class="preloader-line"></div>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="header-left">
+    <div class="lang-switcher-header">
+      <button class="lang-btn-header active" data-lang-switch="ru">RU</button>
+      <button class="lang-btn-header" data-lang-switch="tg">TJ</button>
+      <button class="lang-btn-header" data-lang-switch="en">EN</button>
+    </div>
+    <div class="logo">Prestige<span>.</span>Tour</div>
+  </div>
+  <button class="burger-menu" id="burgerMenu" aria-label="Открыть меню">
+    <span class="line"></span>
+    <span class="line"></span>
+    <span class="line"></span>
+  </button>
+</header>
+
+<!-- FULLSCREEN MENU -->
+<div class="fullscreen-menu" id="fullscreenMenu">
+  <div class="menu-header">
+    <div class="menu-logo">Prestige Tour</div>
+    <button class="menu-close" id="menuClose" aria-label="Закрыть меню"></button>
+  </div>
+  <div class="menu-content">
+    <ul class="menu-nav">
+      <li><a href="#services" data-menu-link data-lang="menu-services">Услуги</a></li>
+      <li><a href="#destinations" data-menu-link data-lang="menu-destinations">Направления</a></li>
+      <li><a href="#booking" data-menu-link data-lang="menu-booking">Бронирование</a></li>
+      <li><a href="#about" data-menu-link data-lang="menu-about">О нас</a></li>
+      <li><a href="#reviews" data-menu-link data-lang="menu-reviews">Отзывы</a></li>
+      <li><a href="#contacts" data-menu-link data-lang="menu-contacts">Контакты</a></li>
+    </ul>
+  </div>
+  <div class="menu-footer">
+    <div class="lang-switcher-menu">
+      <button class="lang-btn-menu active" data-lang-switch="ru">RU</button>
+      <button class="lang-btn-menu" data-lang-switch="tg">TJ</button>
+      <button class="lang-btn-menu" data-lang-switch="en">EN</button>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag" data-lang="hero-tag">Туристическое агентство</div>
+    <h1 class="hero-title">
+      <span class="accent" data-lang="hero-title-1">Откройте</span><br>
+      <span data-lang="hero-title-2">мир мечты</span>
+    </h1>
+    <p class="hero-subtitle" data-lang="hero-sub">Туры, авиабилеты, визы, бронирование отелей и трансферы — всё для вашего идеального путешествия</p>
+    <a href="#destinations" class="hero-cta" data-lang="hero-cta">Выбрать тур →</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-number">37K+</div>
+      <div class="hero-stat-label" data-lang="stat-clients">Клиентов</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-number">178</div>
+      <div class="hero-stat-label" data-lang="stat-tours">Туров</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-number">15+</div>
+      <div class="hero-stat-label" data-lang="stat-countries">Стран</div>
+    </div>
+  </div>
+  <div class="scroll-indicator" data-lang="scroll">Прокрутите вниз</div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="section-header fade-in">
+    <div class="section-tag" data-lang="services-tag">Что мы предлагаем</div>
+    <h2 class="section-title"><span data-lang="services-title-1">Наши </span><span class="accent" data-lang="services-title-2">услуги</span></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-icon">✈️</div>
+      <h3 class="service-title" data-lang="service1-title">Туры и Авиабилеты</h3>
+      <p class="service-desc" data-lang="service1-desc">Лучшие предложения по турам и авиабилетам в любую точку мира по выгодным ценам</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">📋</div>
+      <h3 class="service-title" data-lang="service2-title">Визы</h3>
+      <p class="service-desc" data-lang="service2-desc">Рабочие и туристические визы. Полное сопровождение и помощь в оформлении документов</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🏨</div>
+      <h3 class="service-title" data-lang="service3-title">Бронь отелей</h3>
+      <p class="service-desc" data-lang="service3-desc">Бронирование отелей любого уровня комфорта по всему миру по лучшим ценам</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🚗</div>
+      <h3 class="service-title" data-lang="service4-title">Трансферы</h3>
+      <p class="service-desc" data-lang="service4-desc">Комфортные трансферы из аэропорта и между городами на современных автомобилях</p>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="section-header fade-in">
+    <div class="section-tag" data-lang="dest-tag">Популярные направления</div>
+    <h2 class="section-title"><span data-lang="dest-title-1">Куда </span><span class="accent" data-lang="dest-title-2">полететь?</span></h2>
+  </div>
+  <div class="destinations-grid">
+    <div class="destination-card fade-in">
+      <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?w=800&q=80" alt="Thailand">
+      <div class="destination-overlay">
+        <div class="destination-flag">🇹</div>
+        <h3 class="destination-title" data-lang="dest1-title">Таиланд</h3>
+        <p class="destination-desc" data-lang="dest1-desc">Тропический рай с белоснежными пляжами</p>
+        <div class="destination-price" data-lang="dest1-price">от $899</div>
+        <button class="destination-btn" onclick="bookTour('Таиланд')" data-lang="book-btn">Забронировать</button>
+      </div>
+    </div>
+    <div class="destination-card fade-in">
+      <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=800&q=80" alt="Europe">
+      <div class="destination-overlay">
+        <div class="destination-flag">🇪🇺</div>
+        <h3 class="destination-title" data-lang="dest2-title">Европа</h3>
+        <p class="destination-desc" data-lang="dest2-desc">Париж, Рим, Барселона и другие города мечты</p>
+        <div class="destination-price" data-lang="dest2-price">от $1,299</div>
+        <button class="destination-btn" onclick="bookTour('Европа')" data-lang="book-btn">Забронировать</button>
+      </div>
+    </div>
+    <div class="destination-card fade-in">
+      <img src="https://images.unsplash.com/photo-1539768942893-daf53e448371?w=800&q=80" alt="Egypt">
+      <div class="destination-overlay">
+        <div class="destination-flag">🇪🇬</div>
+        <h3 class="destination-title" data-lang="dest3-title">Египет</h3>
+        <p class="destination-desc" data-lang="dest3-desc">Пирамиды, Красное море и восточная сказка</p>
+        <div class="destination-price" data-lang="dest3-price">от $699</div>
+        <button class="destination-btn" onclick="bookTour('Египет')" data-lang="book-btn">Забронировать</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-section" id="booking">
+  <div class="booking-container">
+    <div class="section-header fade-in">
+      <div class="section-tag" style="color: var(--accent-gold);" data-lang="booking-tag">Бронирование</div>
+      <h2 class="section-title" style="color: white;"><span data-lang="booking-title-1">Оставьте </span><span class="accent" data-lang="booking-title-2">заявку</span></h2>
+    </div>
+    <div class="booking-form fade-in" id="bookingForm">
+      <div class="form-group">
+        <label data-lang="form-name">Ваше имя</label>
+        <input type="text" id="clientName" required>
+      </div>
+      <div class="form-group">
+        <label data-lang="form-phone">Номер телефона</label>
+        <input type="tel" id="clientPhone" required>
+      </div>
+      <div class="form-group">
+        <label data-lang="form-tour">Выбранный тур</label>
+        <select id="clientTour">
+          <option value="" data-lang="form-select">Выберите тур</option>
+          <option value="Таиланд">Таиланд</option>
+          <option value="Европа">Европа</option>
+          <option value="Египет">Египет</option>
+          <option value="Виза">Виза</option>
+          <option value="Другое">Другое</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label data-lang="form-wishes">Пожелания (по желанию)</label>
+        <textarea id="clientWishes"></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitForm()" data-lang="form-submit">Отправить заявку</button>
+    </div>
+    <div class="success-message" id="successMessage">
+      <div class="success-icon">✓</div>
+      <h3 data-lang="success-title">Спасибо за заявку!</h3>
+      <p data-lang="success-text">Мы свяжемся с вами в ближайшее время для подтверждения бронирования.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div class="about-image fade-in">
+      <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80" alt="About">
+    </div>
+    <div class="about-content fade-in">
+      <div class="section-tag" data-lang="about-tag">О компании</div>
+      <h2><span data-lang="about-title-1">Ваш надёжный </span><span class="accent" data-lang="about-title-2">партнёр</span><br><span data-lang="about-title-3">в путешествиях</span></h2>
+      <p data-lang="about-p1">Prestige Tour — ведущее туристическое агентство в Душанбе. Мы делаем мир доступным для каждого, предлагая лучшие туры, визы и авиабилеты.</p>
+      <p data-lang="about-p2">Наш офис расположен по адресу: Душанбе, ул. И. Сомони, ТЦ Баракат. Приходите к нам, и мы поможем осуществить вашу мечту о путешествии!</p>
+      <div class="about-stats">
+        <div>
+          <div class="stat-number">37K+</div>
+          <div class="stat-label" data-lang="stat1">Подписчиков</div>
+        </div>
+        <div>
+          <div class="stat-number">178</div>
+          <div class="stat-label" data-lang="stat2">Публикаций</div>
+        </div>
+        <div>
+          <div class="stat-number">10+</div>
+          <div class="stat-label" data-lang="stat3">Лет опыта</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-header fade-in">
+    <div class="section-tag" data-lang="reviews-tag">Отзывы клиентов</div>
+    <h2 class="section-title"><span data-lang="reviews-title-1">Что говорят </span><span class="accent" data-lang="reviews-title-2">наши клиенты</span></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card fade-in">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text" data-lang="review1-text">Отличное агентство! Помогли оформить визу в Европу за неделю. Всё прошло гладко, без проблем. Рекомендую!</p>
+      <div class="review-author">
+        <div class="review-avatar">И</div>
+        <div>
+          <div class="review-name">Исса Ганиев</div>
+          <div class="review-tour" data-lang="review1-tour">Виза в Европу</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-in">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text" data-lang="review2-text">Путешествие в Таиланд было незабываемым! Превосходный сервис, всё организовано на высшем уровне. Спасибо Prestige Tour!</p>
+      <div class="review-author">
+        <div class="review-avatar">Д</div>
+        <div>
+          <div class="review-name">Далер Р.</div>
+          <div class="review-tour" data-lang="review2-tour">Тур в Таиланд</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-in">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text" data-lang="review3-text">Бронировали отель и трансфер через Prestige Tour. Всё было идеально — от встречи в аэропорту до выезда. Обязательно обратимся снова!</p>
+      <div class="review-author">
+        <div class="review-avatar">М</div>
+        <div>
+          <div class="review-name">Мадина К.</div>
+          <div class="review-tour" data-lang="review3-tour">Египет</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="contacts-section" id="contacts">
+  <div class="section-header fade-in">
+    <div class="section-tag" data-lang="contacts-tag">Свяжитесь с нами</div>
+    <h2 class="section-title"><span data-lang="contacts-title-1">Наши </span><span class="accent" data-lang="contacts-title-2">контакты</span></h2>
+  </div>
+  <div class="contacts-grid">
+    <div class="contact-card fade-in">
+      <div class="contact-icon">📍</div>
+      <h3 class="contact-title" data-lang="contact1-title">Адрес</h3>
+      <p class="contact-info" data-lang="contact1-info">г. Душанбе, ул. И. Сомони, ТЦ Баракат</p>
+    </div>
+    <div class="contact-card fade-in">
+      <div class="contact-icon">📞</div>
+      <h3 class="contact-title" data-lang="contact2-title">Телефон</h3>
+      <p class="contact-info">+992 110 22 80 80</p>
+    </div>
+    <div class="contact-card fade-in">
+      <div class="contact-icon">✈️</div>
+      <h3 class="contact-title">Telegram</h3>
+      <p class="contact-info">@PrestigetoursTJ</p>
+    </div>
+    <div class="contact-card fade-in">
+      <div class="contact-icon">💬</div>
+      <h3 class="contact-title">WhatsApp</h3>
+      <p class="contact-info">+992 110 22 80 80</p>
+    </div>
+  </div>
+</section>
+
+<!-- FLOATING BUTTONS -->
+<div class="floating-btns">
+  <a href="https://t.me/PrestigetoursTJ" target="_blank" class="float-btn telegram-btn" title="Telegram">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+      <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.442-.751-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.015 3.333-1.386 4.025-1.627 4.477-1.635.099-.002.321.023.465.141.121.099.154.232.17.325.015.093.034.305.019.471z"/>
+    </svg>
+  </a>
+  <a href="https://wa.me/992110228080" target="_blank" class="float-btn whatsapp-btn" title="WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-top">
+      <div class="footer-whatsapp-card">
+        <div class="footer-whatsapp-icon">💬</div>
+        <h3 class="footer-whatsapp-title">WhatsApp</h3>
+        <p class="footer-whatsapp-phone">+992 110 22 80 80</p>
+      </div>
+    </div>
+    <div class="footer-brand-section">
+      <div class="footer-logo">A</div>
+      <div class="footer-dev">Website developed by <span>Anushervon</span></div>
+    </div>
+    <nav class="footer-nav">
+      <a href="#services" data-lang="menu-services">Услуги</a>
+      <a href="#destinations" data-lang="menu-destinations">Направления</a>
+      <a href="#booking" data-lang="menu-booking">Бронирование</a>
+      <a href="#reviews" data-lang="menu-reviews">Отзывы</a>
+      <a href="#contacts" data-lang="menu-contacts">Контакты</a>
+      <a href="#about" data-lang="menu-about">О нас</a>
+    </nav>
+    <div class="footer-copy">
+      © 2026 Prestige Tour. Все права защищены.
+    </div>
+  </div>
+</footer>
+
+<script>
+const translations = {
+  ru: {
+    'menu-services': 'Услуги',
+    'menu-destinations': 'Направления',
+    'menu-booking': 'Бронирование',
+    'menu-reviews': 'Отзывы',
+    'menu-about': 'О нас',
+    'menu-contacts': 'Контакты',
+    'hero-tag': 'Туристическое агентство',
+    'hero-title-1': 'Откройте',
+    'hero-title-2': 'мир мечты',
+    'hero-sub': 'Туры, авиабилеты, визы, бронирование отелей и трансферы — всё для вашего идеального путешествия',
+    'hero-cta': 'Выбрать тур →',
+    'stat-clients': 'Клиентов',
+    'stat-tours': 'Туров',
+    'stat-countries': 'Стран',
+    'scroll': 'Прокрутите вниз',
+    'services-tag': 'Что мы предлагаем',
+    'services-title-1': 'Наши ',
+    'services-title-2': 'услуги',
+    'service1-title': 'Туры и Авиабилеты',
+    'service1-desc': 'Лучшие предложения по турам и авиабилетам в любую точку мира по выгодным ценам',
+    'service2-title': 'Визы',
+    'service2-desc': 'Рабочие и туристические визы. Полное сопровождение и помощь в оформлении документов',
+    'service3-title': 'Бронь отелей',
+    'service3-desc': 'Бронирование отелей любого уровня комфорта по всему миру по лучшим ценам',
+    'service4-title': 'Трансферы',
+    'service4-desc': 'Комфортные трансферы из аэропорта и между городами на современных автомобилях',
+    'dest-tag': 'Популярные направления',
+    'dest-title-1': 'Куда ',
+    'dest-title-2': 'полететь?',
+    'dest1-title': 'Таиланд',
+    'dest1-desc': 'Тропический рай с белоснежными пляжами',
+    'dest1-price': 'от $899',
+    'dest2-title': 'Европа',
+    'dest2-desc': 'Париж, Рим, Барселона и другие города мечты',
+    'dest2-price': 'от $1,299',
+    'dest3-title': 'Египет',
+    'dest3-desc': 'Пирамиды, Красное море и восточная сказка',
+    'dest3-price': 'от $699',
+    'book-btn': 'Забронировать',
+    'booking-tag': 'Бронирование',
+    'booking-title-1': 'Оставьте ',
+    'booking-title-2': 'заявку',
+    'form-name': 'Ваше имя',
+    'form-phone': 'Номер телефона',
+    'form-tour': 'Выбранный тур',
+    'form-select': 'Выберите тур',
+    'form-wishes': 'Пожелания (по желанию)',
+    'form-submit': 'Отправить заявку',
+    'success-title': 'Спасибо за заявку!',
+    'success-text': 'Мы свяжемся с вами в ближайшее время для подтверждения бронирования.',
+    'about-tag': 'О компании',
+    'about-title-1': 'Ваш надёжный ',
+    'about-title-2': 'партнёр',
+    'about-title-3': 'в путешествиях',
+    'about-p1': 'Prestige Tour — ведущее туристическое агентство в Душанбе. Мы делаем мир доступным для каждого, предлагая лучшие туры, визы и авиабилеты.',
+    'about-p2': 'Наш офис расположен по адресу: Душанбе, ул. И. Сомони, ТЦ Баракат. Приходите к нам, и мы поможем осуществить вашу мечту о путешествии!',
+    'stat1': 'Подписчиков',
+    'stat2': 'Публикаций',
+    'stat3': 'Лет опыта',
+    'reviews-tag': 'Отзывы клиентов',
+    'reviews-title-1': 'Что говорят ',
+    'reviews-title-2': 'наши клиенты',
+    'review1-text': 'Отличное агентство! Помогли оформить визу в Европу за неделю. Всё прошло гладко, без проблем. Рекомендую!',
+    'review1-tour': 'Виза в Европу',
+    'review2-text': 'Путешествие в Таиланд было незабываемым! Превосходный сервис, всё организовано на высшем уровне. Спасибо Prestige Tour!',
+    'review2-tour': 'Тур в Таиланд',
+    'review3-text': 'Бронировали отель и трансфер через Prestige Tour. Всё было идеально — от встречи в аэропорту до выезда. Обязательно обратимся снова!',
+    'review3-tour': 'Египет',
+    'contacts-tag': 'Свяжитесь с нами',
+    'contacts-title-1': 'Наши ',
+    'contacts-title-2': 'контакты',
+    'contact1-title': 'Адрес',
+    'contact1-info': 'г. Душанбе, ул. И. Сомони, ТЦ Баракат',
+    'contact2-title': 'Телефон'
+  },
+  tg: {
+    'menu-services': 'Хизматрасониҳо',
+    'menu-destinations': 'Самтҳо',
+    'menu-booking': 'Брон кардан',
+    'menu-reviews': 'Баррасиҳо',
+    'menu-about': 'Дар бораи мо',
+    'menu-contacts': 'Тамос',
+    'hero-tag': 'Агентии сайёҳӣ',
+    'hero-title-1': 'Кушоед',
+    'hero-title-2': 'ҷаҳони орзу',
+    'hero-sub': 'Сайрҳо, билетҳои ҳавоӣ, визаҳо, брон кардани меҳмонхонаҳо ва интиқолҳо',
+    'hero-cta': 'Интихоби сайр →',
+    'stat-clients': 'Муштариён',
+    'stat-tours': 'Сайрҳо',
+    'stat-countries': 'Кишварҳо',
+    'scroll': 'Поён ҳаракат кунед',
+    'services-tag': 'Мо чӣ пешниҳод мекунем',
+    'services-title-1': 'Хизматрасониҳои ',
+    'services-title-2': 'мо',
+    'service1-title': 'Сайрҳо ва Билетҳои ҳавоӣ',
+    'service1-desc': 'Беҳтарин пешниҳодҳо барои сайрҳо ва билетҳои ҳавоӣ ба ҳар нуқтаи ҷаҳон',
+    'service2-title': 'Визаҳо',
+    'service2-desc': 'Визаҳои корӣ ва сайёҳӣ. Кӯмаки пурра дар тартиб додани ҳуҷҷатҳо',
+    'service3-title': 'Брони меҳмонхонаҳо',
+    'service3-desc': 'Брон кардани меҳмонхонаҳо дар саросари ҷаҳон бо нархҳои беҳтарин',
+    'service4-title': 'Интиқолҳо',
+    'service4-desc': 'Интиқоли роҳат аз фурудгоҳ ва байни шаҳрҳо',
+    'dest-tag': 'Самтҳои маъмул',
+    'dest-title-1': 'Ба куҷо ',
+    'dest-title-2': 'парвоз кунем?',
+    'dest1-title': 'Тайланд',
+    'dest1-desc': 'Биҳишти тропикӣ бо соҳилҳои сафед',
+    'dest1-price': 'аз $899',
+    'dest2-title': 'Аврупо',
+    'dest2-desc': 'Париж, Рум, Барселона ва дигар шаҳрҳои орзу',
+    'dest2-price': 'аз $1,299',
+    'dest3-title': 'Миср',
+    'dest3-desc': 'Ҳаҳромҳо, Баҳри Сурх ва афсонаи шарқӣ',
+    'dest3-price': 'аз $699',
+    'book-btn': 'Брон кардан',
+    'booking-tag': 'Брон кардан',
+    'booking-title-1': 'Дархост ',
+    'booking-title-2': 'гузоред',
+    'form-name': 'Номи шумо',
+    'form-phone': 'Рақами телефон',
+    'form-tour': 'Сайри интихобшуда',
+    'form-select': 'Сайрро интихоб кунед',
+    'form-wishes': 'Хоҳишҳо (ихтиёрӣ)',
+    'form-submit': 'Дархостро фиристодан',
+    'success-title': 'Ташаккур барои дархост!',
+    'success-text': 'Мо бо шумо дар наздиктарин вақт тамос мегирем.',
+    'about-tag': 'Дар бораи ширкат',
+    'about-title-1': 'Шарики ',
+    'about-title-2': 'боэътимоди',
+    'about-title-3': 'шумо дар сайрҳо',
+    'about-p1': 'Prestige Tour — агентии пешбари сайёҳӣ дар Душанбе. Мо ҷаҳонро барои ҳар кас дастрас мекунем.',
+    'about-p2': 'Офиси мо: Душанбе, кӯчаи И. Сомонӣ, ТЦ Баракат.',
+    'stat1': 'Обуначиён',
+    'stat2': 'Нашрҳо',
+    'stat3': 'Солҳои таҷриба',
+    'reviews-tag': 'Баррасиҳои муштариён',
+    'reviews-title-1': 'Муштариёни мо ',
+    'reviews-title-2': 'чӣ мегӯянд',
+    'review1-text': 'Агентии аъло! Визаи Аврупоро дар як ҳафта гирифтем. Ҳама чиз бе мушкилӣ гузашт.',
+    'review1-tour': 'Визаи Аврупо',
+    'review2-text': 'Сайр ба Тайланд фаромӯшнашаванда буд! Хизматрасонии олӣ. Ташаккур Prestige Tour!',
+    'review2-tour': 'Сайр ба Тайланд',
+    'review3-text': 'Меҳмонхона ва интиқолро тавассути Prestige Tour брон кардем. ама чиз идеалӣ буд!',
+    'review3-tour': 'Миср',
+    'contacts-tag': 'Бо мо тамос гиред',
+    'contacts-title-1': 'Тамосҳои ',
+    'contacts-title-2': 'мо',
+    'contact1-title': 'Суроға',
+    'contact1-info': 'ш. Душанбе, кӯчаи И. Сомонӣ, ТЦ Баракат',
+    'contact2-title': 'Телефон'
+  },
+  en: {
+    'menu-services': 'Services',
+    'menu-destinations': 'Destinations',
+    'menu-booking': 'Booking',
+    'menu-reviews': 'Reviews',
+    'menu-about': 'About Us',
+    'menu-contacts': 'Contacts',
+    'hero-tag': 'Travel Agency',
+    'hero-title-1': 'Discover the',
+    'hero-title-2': 'world of dreams',
+    'hero-sub': 'Tours, flights, visas, hotel bookings and transfers — everything for your perfect trip',
+    'hero-cta': 'Choose a tour →',
+    'stat-clients': 'Clients',
+    'stat-tours': 'Tours',
+    'stat-countries': 'Countries',
+    'scroll': 'Scroll Down',
+    'services-tag': 'What We Offer',
+    'services-title-1': 'Our ',
+    'services-title-2': 'services',
+    'service1-title': 'Tours & Flights',
+    'service1-desc': 'Best deals on tours and flights to any destination worldwide',
+    'service2-title': 'Visas',
+    'service2-desc': 'Work and tourist visas. Full support and document assistance',
+    'service3-title': 'Hotel Booking',
+    'service3-desc': 'Hotel reservations worldwide at the best prices',
+    'service4-title': 'Transfers',
+    'service4-desc': 'Comfortable airport and intercity transfers in modern vehicles',
+    'dest-tag': 'Popular Destinations',
+    'dest-title-1': 'Where to ',
+    'dest-title-2': 'fly?',
+    'dest1-title': 'Thailand',
+    'dest1-desc': 'Tropical paradise with white sandy beaches',
+    'dest1-price': 'from $899',
+    'dest2-title': 'Europe',
+    'dest2-desc': 'Paris, Rome, Barcelona and other dream cities',
+    'dest2-price': 'from $1,299',
+    'dest3-title': 'Egypt',
+    'dest3-desc': 'Pyramids, Red Sea and eastern fairy tale',
+    'dest3-price': 'from $699',
+    'book-btn': 'Book Now',
+    'booking-tag': 'Booking',
+    'booking-title-1': 'Leave a ',
+    'booking-title-2': 'request',
+    'form-name': 'Your Name',
+    'form-phone': 'Phone Number',
+    'form-tour': 'Selected Tour',
+    'form-select': 'Select a tour',
+    'form-wishes': 'Wishes (optional)',
+    'form-submit': 'Submit Request',
+    'success-title': 'Thank you for your request!',
+    'success-text': 'We will contact you shortly to confirm your booking.',
+    'about-tag': 'About Company',
+    'about-title-1': 'Your reliable ',
+    'about-title-2': 'partner',
+    'about-title-3': 'in travel',
+    'about-p1': 'Prestige Tour is the leading travel agency in Dushanbe. We make the world accessible to everyone.',
+    'about-p2': 'Our office: Dushanbe, I. Somoni St., Barakat Shopping Center.',
+    'stat1': 'Followers',
+    'stat2': 'Publications',
+    'stat3': 'Years of Experience',
+    'reviews-tag': 'Client Reviews',
+    'reviews-title-1': 'What our ',
+    'reviews-title-2': 'clients say',
+    'review1-text': 'Excellent agency! They helped us get a European visa in a week. Everything went smoothly. Highly recommend!',
+    'review1-tour': 'Europe Visa',
+    'review2-text': 'Trip to Thailand was unforgettable! Excellent service, everything organized at the highest level. Thank you Prestige Tour!',
+    'review2-tour': 'Thailand Tour',
+    'review3-text': 'Booked hotel and transfer through Prestige Tour. Everything was perfect — from airport pickup to departure. Will definitely come back!',
+    'review3-tour': 'Egypt',
+    'contacts-tag': 'Get in Touch',
+    'contacts-title-1': 'Our ',
+    'contacts-title-2': 'contacts',
+    'contact1-title': 'Address',
+    'contact1-info': 'Dushanbe, I. Somoni St., Barakat SC',
+    'contact2-title': 'Phone'
+  }
+};
+
+let currentLang = 'ru';
+
+// Preloader
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('preloader').classList.add('hidden');
+  }, 4000);
+});
+
+// FULLSCREEN MENU
+const burgerMenu = document.getElementById('burgerMenu');
+const fullscreenMenu = document.getElementById('fullscreenMenu');
+const menuClose = document.getElementById('menuClose');
+
+burgerMenu.addEventListener('click', function() {
+  fullscreenMenu.classList.add('active');
+  document.body.style.overflow = 'hidden';
+});
+
+menuClose.addEventListener('click', function() {
+  fullscreenMenu.classList.remove('active');
+  document.body.style.overflow = '';
+});
+
+document.querySelectorAll('[data-menu-link]').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const targetId = this.getAttribute('href');
+    const targetSection = document.querySelector(targetId);
+    
+    fullscreenMenu.classList.remove('active');
+    document.body.style.overflow = '';
+    
+    if (targetSection) {
+      setTimeout(() => {
+        targetSection.scrollIntoView({ behavior: 'smooth' });
+      }, 400);
+    }
+  });
+});
+
+// Language switcher (header)
+document.querySelectorAll('.lang-btn-header').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.lang-btn-header').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.lang-btn-menu').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll(`.lang-btn-menu[data-lang-switch="${btn.dataset.langSwitch}"]`).forEach(b => b.classList.add('active'));
+    currentLang = btn.dataset.langSwitch;
+    applyTranslations();
+  });
+});
+
+// Language switcher (menu)
+document.querySelectorAll('.lang-btn-menu').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.lang-btn-menu').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.lang-btn-header').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll(`.lang-btn-header[data-lang-switch="${btn.dataset.langSwitch}"]`).forEach(b => b.classList.add('active'));
+    currentLang = btn.dataset.langSwitch;
+    applyTranslations();
+  });
+});
+
+function applyTranslations() {
+  const t = translations[currentLang];
+  document.querySelectorAll('[data-lang]').forEach(el => {
+    const key = el.dataset.lang;
+    if (t[key]) {
+      el.textContent = t[key];
+    }
+  });
+}
+
+// Header scroll effect
+window.addEventListener('scroll', () => {
+  const header = document.getElementById('header');
+  if (window.scrollY > 100) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+});
+
+// Fade in animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// BOOK TOUR FUNCTION - ТЕПЕРЬ РАБОТАЕТ!
+function bookTour(tourName) {
+  // Устанавливаем выбранный тур в форму
+  document.getElementById('clientTour').value = tourName;
+  
+  // Прокручиваем к форме бронирования
+  document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+  
+  // Показываем уведомление
+  const msg = currentLang === 'ru' ? `Тур "${tourName}" выбран! Заполните форму ниже.` :
+              currentLang === 'tg' ? `Сайри "${tourName}" интихоб шуд! Формаро пур кунед.` :
+              `Tour "${tourName}" selected! Fill in the form below.`;
+  
+  // Создаём временное уведомление
+  const notification = document.createElement('div');
+  notification.textContent = msg;
+  notification.style.cssText = `
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: var(--primary-green);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    z-index: 9999;
+    animation: slideIn 0.3s ease;
+    box-shadow: 0 10px 30px rgba(45, 138, 78, 0.3);
+    font-weight: 500;
+  `;
+  document.body.appendChild(notification);
+  
+  setTimeout(() => {
+    notification.style.opacity = '0';
+    notification.style.transition = 'opacity 0.3s ease';
+    setTimeout(() => notification.remove(), 300);
+  }, 3000);
+}
+
+// SUBMIT FORM FUNCTION
+function submitForm() {
+  const name = document.getElementById('clientName').value.trim();
+  const phone = document.getElementById('clientPhone').value.trim();
+  const tour = document.getElementById('clientTour').value;
+  const wishes = document.getElementById('clientWishes').value.trim();
+  
+  // Валидация
+  if (!name || !phone) {
+    const errorMsg = currentLang === 'ru' ? 'Пожалуйста, заполните имя и телефон' :
+                     currentLang === 'tg' ? 'Лутфан ном ва телефонро пур кунед' :
+                     'Please fill in name and phone';
+    alert(errorMsg);
+    return;
+  }
+  
+  // Показываем сообщение об успехе
+  document.getElementById('bookingForm').style.display = 'none';
+  document.getElementById('successMessage').classList.add('show');
+  
+  // Отправляем данные в WhatsApp (опционально)
+  const message = `Заявка на бронирование:\nИмя: ${name}\nТелефон: ${phone}\nТур: ${tour}\nПожелания: ${wishes}`;
+  const whatsappUrl = `https://wa.me/992110228080?text=${encodeURIComponent(message)}`;
+  
+  // Открываем WhatsApp через 2 секунды
+  setTimeout(() => {
+    window.open(whatsappUrl, '_blank');
+  }, 2000);
+  
+  // Возвращаем форму через 5 секунд
+  setTimeout(() => {
+    document.getElementById('bookingForm').style.display = 'block';
+    document.getElementById('successMessage').classList.remove('show');
+    document.getElementById('clientName').value = '';
+    document.getElementById('clientPhone').value = '';
+    document.getElementById('clientTour').value = '';
+    document.getElementById('clientWishes').value = '';
+  }, 5000);
+}
+
+// Добавляем анимацию для уведомлений
+const style = document.createElement('style');
+style.textContent = `
+  @keyframes slideIn {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
+
